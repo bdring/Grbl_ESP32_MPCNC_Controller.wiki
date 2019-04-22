@@ -4,6 +4,13 @@ Limit/Homing switches are a great addition to your machine. While they are not r
 
 Many people skip the Z home switch. I feel this is just as important as the X and Y. during homing. You want the Z to home first. This makes sure the bit will clear you work and clamps. It also can restore your Z.
 
+## Helpful Part Files
+
+* [X Y switch Mounts](https://www.thingiverse.com/thing:2847042)
+* [X Y Endstop](https://www.thingiverse.com/thing:3579985)
+* [Another X Y Endstop](https://www.thingiverse.com/thing:3579751)
+* [Z Switch Mount](https://www.thingiverse.com/thing:3580195)
+
 ## Auto Squaring
 
 On machines that use gantry type designs with motors on each end like the MPCNC, you can use the motors to square the machine. In order to use this feature, you must have limit switches on both sides. 
