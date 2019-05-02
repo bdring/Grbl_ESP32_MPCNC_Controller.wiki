@@ -20,7 +20,7 @@ To output a PWM signal you need to disable the spindle relay in the cpu_map.h fi
 
 The ESP32 is a 3.3v device. The controller has a level shifter  that converts the 3.3v PWM signal to a 5V PWM signal. The device is a [TI TXS010](http://www.ti.com/lit/ds/symlink/txs0101.pdf). The level is shifted to 5V via a 10k internal resistor. Any pull down resistors that might be on your laser power supply can reduce the 5V.
 
-The PWM is output on a pin near the relay. Next to that are (2) pins labeled interlock. The PWM goes to one of the interlock pins and the other interlock pin is connected to the pin label PWM. You need to connect the (2) interlock pins together in order for the PWM signal to reach the pin labeled PWM. Ideally you would do this through a cover switch or e-stop button. This could be used as one part of a safety interlock. A more safe alternative would be to also cut all power to the laser.
+The PWM is output on a pin near the relay. Next to that are (2) pins labeled interlock. The PWM goes to one of the interlock pins and the other interlock pin is connected to the pin labeled PWM. You need to connect the (2) interlock pins together in order for the PWM signal to reach the pin labeled PWM. Ideally you would do this through a cover switch or e-stop button. This could be used as one part of a safety interlock. A more safe alternative would be to also cut all power to the laser.
 
 Note: If you disable the spindle relay, you can assign the I/O pin used on the relay to another function like mist of flood coolant. This could be used to turn on assist air or fans.
 
