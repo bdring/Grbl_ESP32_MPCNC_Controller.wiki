@@ -64,7 +64,7 @@ Most of the wiring is done with 0.1" headers. You can buy a [cheap kit on Amazon
 
 ##### Input Power
 
-Power input is a terminal block. The power should be between 12VDC-24VDC. The power supply should have a minimum of 5A. Higher, if you turn your stepper driver currents up high. There is an on board 5VDC 3A power supply to power the ESP32. You can also power the ESP32 via a USB cable, but that will only power the ESP32 and nothing else on the controller. ESP32 modules can draw a lot of current (~150mA) with WiFi and Bluetooth enabled. Use a good quality cable if you are using the USB to power the ESP32 or you may get brownout errors. If you keep getting brownout errors, you may have to always power the controller via the main power input. 
+Power input is a terminal block. The power should be between 12VDC-24VDC. The power supply should have a minimum of 5A. Higher, if you turn your stepper driver currents up high. There is an on board 5VDC 3A power supply to power the ESP32. You can also power the ESP32 via a USB cable, but that will only power the ESP32 and **nothing else on the controller**. ESP32 modules can draw a lot of current (~150mA) with WiFi and Bluetooth enabled. Use a good quality cable if you are using the USB to power the ESP32 or you may get brownout errors. If you keep getting brownout errors, you may have to always power the controller via the main power input. 
 
 ##### Limit Switches
 
