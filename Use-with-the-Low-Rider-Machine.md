@@ -6,4 +6,6 @@ There is a CPU_MAP in cpu_map.h for the Lowrider.
 
 ...more details coming as the people test this.  Reach out to me via Slack.
 
+![](http://www.buildlog.net/blog/wp-content/uploads/2020/03/lowrider-connections.png)
+
  
