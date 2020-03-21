@@ -18,21 +18,9 @@ The MPCNC controller supports (2) types of ESP32 development modules. Both must 
 
 The controller uses Grbl_ESP32 firmware. Get it from [this repo](https://github.com/bdring/Grbl_Esp32). There are basic instructions on how to [compile the firmware here](https://github.com/bdring/Grbl_Esp32/wiki/Compiling-the-firmware), but you need do some basic configurations first.
 
-### config.h file
-
-Near the top of the file you need to change **#define CPU_MAP_ESP32** to **#define CPU_MAP_MPCNC**. This makes sure all of the I/O pins are properly mapped to features of this controller.
-
-Near the bottom of the file is **#define IGNORE_CONTROL_PINS**. If you are using the Hold, Start or Reset pins  you need to comment that out by putting two slashes in from of it like...**//#define IGNORE_CONTROL_PINS**. If you are not using these pins it is best to leave the ignore statement in place to prevent noise or accidental touching from triggering the functions.
-
-Other features in the config.h file can also be changed, but they are not specific to or dependent to this controller.
-
 ### cpu_map.h file
 
-This file describes a lot of different controllers. You only need to look at the **CPU_MAP_MPCNC** section
-
-The basic thing you need to set here is whether you are using a relay for a spindle or the PWM for a laser or variable speed spindle. Uncomment **#define USE_SPINDLE_RELAY** to use a relay
-
-**Advanced:** If you are not using the relay for the spindle, you could assign the I/O pin (GPIO_NUM_17) to flood or mist coolant. There is also a cpu map for the Low Rider machine, but this has not been tested on a machine.
+You need to use the mpcnc.h or lowrider.h machine definition file. You need to change the board version in those files if you board is older than version 1.2.
 
 #### Stepper Motor Driver Modules
 
