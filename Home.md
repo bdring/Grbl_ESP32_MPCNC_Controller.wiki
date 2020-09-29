@@ -34,7 +34,7 @@ The DRV8825 can typically give a little more power and have 2x the resolution, b
 
 Be sure to install them in the correct orientation. The corner pins are labeled on the MPCNC controller and the driver modules are also labeled. **You will destroy** the drivers and the ESP32 if you install them backwards.
 
-Note: The voltage reference for the current adjustment potentiometer is based on the 3.3V logic voltage that comes from the ESP32. The ESP32 must be installed and the controller power up to set the current.
+Note: The voltage reference for the current adjustment potentiometer is based on the 3.3V logic voltage that comes from the ESP32. The ESP32 must be installed and the controller powered up to set the current.
 
 You will need to adjust the current of the drivers. Be careful that the drivers and motors don't get too hot. Hot drivers will shut down and hot motors will melt or soften 3D print mounts. Search the web on how to set the current for your driver. Pololu sells both drivers and is a good source for instructions. Here are some links.
 
@@ -70,13 +70,15 @@ It typically uses normally open switches that close to ground.
 
 ##### Stepper Motors
 
-Wire the stepper motors to these pins. The (2) coils each wire to outer pins. You do not need to reverse one of the motors on X and Y. This is done on the board. You can reverse motor direction in the $$ settings or you can spin a motor connector 180°.
+Wire the stepper motors to these pins. When viewing the board in the orientation shown above, each of the connectors of 4 pins left to right are: B2, B1, A1, A2, which most commonly should map to Black, Green, Blue/White, Red.
+
+You do not need to reverse one of the motors on X and Y. This is done on the board. You can reverse motor direction in the $$ settings or you can spin a motor connector 180°.
 
 ##### Spindle Relay
 
-You can use this relay to control your on/off spindle. You would cut the hot wire on the power cord and run it through the spindle. There will be live AC power on the controller. **You should have a qualified person do this and enclose the controller**. Make sure all live connections are at least 8mm away from any metal or other wiring. 
+You can use this relay to control your on/off spindle (110/220AC or up to 30V DC spindles). You would cut the hot wire on the power cord and run it through the spindle. There will be live AC power on the controller. **You should have a qualified person do this and enclose the controller**. Make sure all live connections are at least 8mm away from any metal or other wiring. 
 
-When using a relay,  you should set the max RPM to 1 ($x=1). This will prevent a PWM signal from going to your relay and all RPM values in your gcode will turn on the relay.
+When using a relay,  you should set the max RPM to 1 ($x=1) and issue the command `$Spindle/Type=Relay`. This will prevent a PWM signal from going to your relay and all RPM values in your gcode will turn on the relay.
 
 **Advanced:** You could also use this to control a coolant device or vacuum. You would need to change the cpu_map.h files to do this.
 
@@ -86,9 +88,4 @@ This is a 5V PWM output that can be used to control a laser or be a signal for a
 
 ##### Fan output
 
-This is can be used to power a fan to cool the stepper driver modules. 
-
-
-
-
-
+This is can be used to power a 5V fan to cool the stepper driver modules. 
